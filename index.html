@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie Night</title>
+<meta name="description" content="Movie Night">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0e17;color:#f2f4ff}a{color:#ffd166}
+header{position:sticky;top:0;background:#11162acc;backdrop-filter:blur(8px);padding:12px 4%;display:flex;gap:14px;align-items:center;z-index:5;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900}.logo span{color:#e50914}nav a{margin-right:12px;text-decoration:none;color:#dbe2ff}
+input,select,textarea,button{padding:10px;border-radius:8px;border:1px solid #39406b;background:#171d33;color:#fff}button{background:#e50914;border:0;cursor:pointer;font-weight:700}button.alt{background:#26305a}
+.hero{padding:34px 4%;background:linear-gradient(90deg,#0b0e17ee,#0b0e1733),url(__PIC0__) center/cover;min-height:340px}
+.hero h1{font-size:clamp(28px,5vw,52px);max-width:650px}.badge{background:#ffd166;color:#111;padding:4px 10px;border-radius:20px;font-weight:800}
+section{padding:22px 4%}.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:#151b30;border-radius:14px;overflow:hidden;min-width:170px;cursor:pointer}.card img{width:100%;height:240px;object-fit:cover;display:block}.card div{padding:10px}.meta{color:#aab4dd;font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.plan{background:#151b30;padding:20px;border-radius:14px}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:9;padding:14px}.box{background:#141a2e;max-width:820px;width:100%;max-height:92vh;overflow:auto;border-radius:16px;padding:20px}
+.player{position:relative;background:#000;border-radius:12px;overflow:hidden}.player img{width:100%;height:380px;object-fit:cover;opacity:.9}
+.subtitle{position:absolute;left:5%;right:5%;bottom:54px;text-align:center;font-size:clamp(18px,3vw,28px);font-weight:800;text-shadow:2px 2px 4px #000;background:#0009;padding:6px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffd166;color:#111;padding:12px 18px;border-radius:10px;display:none;z-index:20;font-weight:700}
+:focus-visible{outline:3px solid #ffd166}footer{padding:28px 4%;color:#aab4dd}
+
+.pdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.pdcard{background:#151b30;border-radius:14px;overflow:hidden}.pdposter{height:230px;display:flex;align-items:flex-end;padding:14px;font-size:24px;font-weight:900;line-height:1.1;text-shadow:2px 2px 5px #000}
+.pdcard div.body{padding:12px}.pdcard a.watch{display:inline-block;background:#e50914;color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:800}
+.shortgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.shortcard{background:#151b30;border-radius:14px;padding:16px}.shortcard .thumb{height:140px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:10px}
+.stage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.stage canvas{width:100%;height:100%;display:block}
+.letterbox:before,.letterbox:after{content:"";position:absolute;left:0;right:0;height:7%;background:#000;z-index:2}
+.letterbox:before{top:0}.letterbox:after{bottom:0}
+.filmsub{position:absolute;left:6%;right:6%;bottom:10%;z-index:3;text-align:center;font-size:clamp(16px,3vw,27px);font-weight:800;background:#000a;padding:6px 10px;border-radius:6px;text-shadow:2px 2px 4px #000}
+.filmtitle{position:absolute;top:10%;left:0;right:0;z-index:3;text-align:center;font-size:clamp(20px,4vw,38px);font-weight:900;text-shadow:2px 2px 6px #000}
+.progress{height:8px;background:#26305a;border-radius:6px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:#e50914}
+.card{position:relative}.playbadge{position:absolute;top:10px;right:10px;background:#e50914;color:#fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px #000a}.pdcard,.shortcard{cursor:pointer}.player canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#000}.player iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}.demotag{position:absolute;top:10px;left:10px;background:#ffd166;color:#111;padding:3px 10px;border-radius:14px;font-weight:800;font-size:12px;z-index:3}
+</style><script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script>(function(){function fix(){if(!window.__P)return;document.querySelectorAll('img').forEach(function(el){var s=el.getAttribute('src')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.src=window.__P[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.style.backgroundImage='url('+window.__P[m[1]]+')';});}document.addEventListener('DOMContentLoaded',function(){fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});setInterval(fix,800);});})();</script></head><body>
+<header><div class="logo">Movie<span> Night</span></div><nav><a href="#movies">Movies</a><a href="#trending">Trending</a><a href="#classics">Classic Movies</a><a href="#shorts">Original Shorts</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="#admin">Admin</a></nav>
+<input id="search" placeholder="Movie search karein..." aria-label="Search movies"><select id="subLangTop" aria-label="Subtitle language"></select></header>
+<div class="hero"><h1 style="font-size:clamp(44px,9vw,92px);margin:30px 0 18px">Movie<span style="color:#e50914"> Night</span></h1><button data-act="scrollMovies">▶ Movies Dekhein</button></div>
+<section id="trending"><h2>🔥 Trending</h2><div class="row" id="trendRow"></div></section>
+<section><h2>⭐ Top Rated</h2><div class="row" id="topRow"></div></section>
+<section><h2>▶ Continue Watching (Demo)</h2><div class="row" id="contRow"><p class="meta">Abhi kuch nahi — koi movie play karein, yahan aa jayegi.</p></div></section>
+<section><h2>🔖 Meri Watchlist</h2><div class="row" id="watchRow"><p class="meta">Watchlist khaali hai.</p></div></section>
+
+<section id="movies"><h2>🎬 Saari Movies</h2>
+<div class="filters">
+<select id="fCountry"><option value="">Sab Countries</option></select>
+<select id="fLang"><option value="">Sab Languages (Audio)</option></select>
+<select id="fSub"><option value="">Subtitle Language</option></select>
+<select id="fGenre"><option value="">Sab Genres</option></select>
+<select id="fYear"><option value="">Sab Years</option></select>
+<select id="fSort"><option value="rating">Sort: Rating</option><option value="year">Sort: Year</option><option value="title">Sort: Naam A-Z</option></select>
+</div><p id="count" class="meta"></p><div class="grid" id="grid"></div></section>
+
+
+<section id="classics"><h2>🎞 Legal Classic Movies — Public Domain (Free)</h2>
+<p class="meta">Ye asal purani classic movies hain jo America mein public domain hain (copyright khatam / renew nahi hua), is liye legal tor par free dekhi ja sakti hain. Card par click karte hi film yahin chalegi (archive.org legal library se). Note: public-domain status mulk ke hisaab se mukhtalif ho sakta hai, aur kuch restored versions/scores ke apne rights ho sakte hain — archive.org wala version hi dekhein.</p>
+<div class="pdgrid"><article class="pdcard" data-classic="1" data-title="Night of the Living Dead" data-embed="https://archive.org/embed/night_of_the_living_dead" data-url="https://archive.org/search?query=Night+of+the+Living+Dead+1968" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#1a1a2e,#5c0e14)">Night of the Living Dead</div><div class="body"><b>Night of the Living Dead (1968)</b><p class="meta">Horror · 1h 36m<br>English audio · subtitles archive.org par available versions mein<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="Charade" data-embed="" data-url="https://archive.org/search?query=Charade+1963" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#0f3460,#e94560)">Charade</div><div class="body"><b>Charade (1963)</b><p class="meta">Thriller / Romance · 1h 53m<br>English audio · subtitles archive.org par<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="His Girl Friday" data-embed="" data-url="https://archive.org/search?query=His+Girl+Friday+1940" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#533483,#f5c518)">His Girl Friday</div><div class="body"><b>His Girl Friday (1940)</b><p class="meta">Comedy · 1h 32m<br>English audio · subtitles archive.org par<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="The General" data-embed="https://archive.org/embed/the-general-keaton-and-bruckman-1926-high-quality-1080p-t-o-p-swu-fc" data-url="https://archive.org/search?query=The+General+1926" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#3a3a3a,#8a6d3b)">The General</div><div class="body"><b>The General (1926)</b><p class="meta">Silent Comedy / Action · 1h 7m<br>Silent film · English title cards<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="Nosferatu" data-embed="https://archive.org/embed/Nosferatu_most_complete_version_93_mins." data-url="https://archive.org/search?query=Nosferatu+1922" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#0d0d0d,#355070)">Nosferatu</div><div class="body"><b>Nosferatu (1922)</b><p class="meta">Silent Horror · 1h 34m<br>Silent film · title cards<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="Detour" data-embed="" data-url="https://archive.org/search?query=Detour+1945" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#22223b,#9a3412)">Detour</div><div class="body"><b>Detour (1945)</b><p class="meta">Film Noir · 1h 8m<br>English audio · subtitles archive.org par<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article><article class="pdcard" data-classic="1" data-title="Kansas City Confidential" data-embed="" data-url="https://archive.org/search?query=Kansas+City+Confidential+1952" tabindex="0" title="Click karein, movie chalegi"><div class="pdposter" style="background:linear-gradient(160deg,#14213d,#b08900)">Kansas City Confidential</div><div class="body"><b>Kansas City Confidential (1952)</b><p class="meta">Crime Noir · 1h 39m<br>English audio · subtitles archive.org par<br>Public domain (US) — legal free classic</p><span class="watch" style="display:inline-block;background:#e50914;color:#fff;padding:9px 13px;border-radius:8px;font-weight:800">▶ Play Movie</span></div></article></div></section>
+
+<section id="shorts"><h2>🎬 Original Short Films</h2>
+<p class="meta">Ye 3 short films Movie Night ki apni original animated movies hain — characters chalte hain, camera move karta hai, scenes cut hote hain aur dialogue subtitles Urdu / English / Hindi mein badal sakte hain. Play dabao, proper movie jaisa lagega.</p>
+<div class="shortgrid" id="shortGrid"></div>
+<div id="filmPlayer" style="display:none;margin-top:18px">
+<div class="stage letterbox"><canvas id="filmCanvas" width="960" height="540"></canvas><div class="filmtitle" id="filmTitle"></div><div class="filmsub" id="filmSub"></div></div>
+<div class="progress"><i id="filmBar"></i></div>
+<div class="controls">
+<button id="filmPlayBtn">⏸ Pause</button>
+<button class="alt" id="filmRestart">↺ Restart</button>
+<label>Subtitles <select id="filmSubLang"><option>Urdu</option><option>English</option><option>Hindi</option></select></label>
+<span class="meta" id="filmTime"></span>
+</div></div></section>
+<section id="plans"><h2>💳 Plans (Sample PKR)</h2><div class="plans">
+<div class="plan"><h3>Mobile</h3><h2>Rs 299/month</h2><p>1 phone, SD quality, subtitles (sample)</p><button data-act="plan" data-v="Mobile">Choose (Demo)</button></div>
+<div class="plan"><h3>Standard</h3><h2>Rs 549/month</h2><p>2 devices, HD, download demo</p><button data-act="plan" data-v="Standard">Choose (Demo)</button></div>
+<div class="plan"><h3>Premium</h3><h2>Rs 899/month</h2><p>4 devices, 4K, family profiles (sample)</p><button data-act="plan" data-v="Premium">Choose (Demo)</button></div>
+</div></section>
+
+<section id="faq"><h2>❓ FAQs</h2>
+<details><summary>Kya ye asal movies hain?</summary><p>Nahi, ye demo catalogue hai. Titles/posters sample hain. Asal streaming ke liye film licenses aur OTT backend chahiye.</p></details>
+<details><summary>Subtitles kese change karun?</summary><p>Movie khol kar Play dabayein, phir player mein subtitle language select karein — English, Urdu, Hindi, Tamil waghera.</p></details>
+<details><summary>Audio language?</summary><p>Har movie card par audio languages likhi hain, filter se apni language choose karein.</p></details></section>
+
+<section id="admin"><h2>🛠 Admin (Demo)</h2><div id="adminBox">
+<input id="aUser" placeholder="Username"><input id="aPass" type="password" placeholder="Password"> <button data-act="login">Login</button>
+<p class="meta">Demo login: admin / admin123</p></div>
+<div id="adminPanel" style="display:none"><h3>Nayi Movie Add Karein</h3>
+<input id="nTitle" placeholder="Title"> <input id="nCountry" placeholder="Country (Korean/Pakistani...)"> <input id="nGenre" placeholder="Genre">
+<input id="nYear" type="number" placeholder="Year"> <input id="nAudio" placeholder="Audio languages, comma se"> <input id="nSubs" placeholder="Subtitle languages, comma se">
+<button data-act="addMovie">Add Movie</button> <button class="alt" data-act="logout">Logout</button><p id="adminMsg" class="meta"></p></div></section>
+
+<footer>Movie Night — sample catalogue. Real movies ke liye licensed content/OTT backend zaroori hai. Koi pirated content nahi.</footer>
+
+<div class="modal" id="detailModal"><div class="box" id="detailBox"></div></div>
+<div class="modal" id="playerModal"><div class="box" id="playerBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const MOVIES=[{"id": 1, "title": "Seoul Spring Letter", "country": "Korean", "genre": "Romance", "year": 2024, "rating": 8.7, "dur": "1h 58m", "audio": ["Korean", "Urdu", "English"], "subs": ["English", "Urdu", "Hindi", "Tamil"], "cast": "Ji-woo Han, Seo-yeon Park", "story": "Ek gumshuda khat do ajnabiyon ko Seoul ki bahaar mein milata hai. (Sample story)", "pic": "__PIC1__", "views": 900}, {"id": 2, "title": "Lahore Ki Gali", "country": "Pakistani", "genre": "Drama", "year": 2023, "rating": 8.9, "dur": "2h 10m", "audio": ["Urdu", "English"], "subs": ["English", "Urdu", "Hindi"], "cast": "Arham Siddiqui, Mahnoor Fatima, Haji Kareem Bakhsh", "story": "Purani Lahore ki gali, ek khandan aur badaltay waqt ki kahani. (Sample)", "pic": "__PIC2__", "views": 863}, {"id": 3, "title": "Rangon Ka Mela", "country": "Indian", "genre": "Musical", "year": 2024, "rating": 8.4, "dur": "2h 25m", "audio": ["Hindi", "Urdu", "Tamil"], "subs": ["English", "Urdu", "Hindi", "Tamil"], "cast": "Dev Malhotra, Priya Nair", "story": "Mele mein shuru honay wali mohabbat aur music ka safar. (Sample)", "pic": "__PIC3__", "views": 826}, {"id": 4, "title": "Mountain Train Girl", "country": "Japanese", "genre": "Adventure", "year": 2022, "rating": 8.8, "dur": "1h 47m", "audio": ["Japanese", "English"], "subs": ["English", "Urdu", "Japanese"], "cast": "Yuki Tanaka, Ren Sato", "story": "Paharon ki train par ek larki apni manzil dhoondti hai. (Sample)", "pic": "__PIC4__", "views": 789}, {"id": 5, "title": "Sultan Ka Sheher", "country": "Turkish", "genre": "Historical", "year": 2023, "rating": 8.6, "dur": "2h 32m", "audio": ["Turkish", "Urdu", "English"], "subs": ["English", "Urdu", "Turkish", "Hindi"], "cast": "Emre Yilmaz, Elif Kaya", "story": "Istanbul ki tareekh aur ek sipahi ki wafadari. (Sample)", "pic": "__PIC5__", "views": 752}, {"id": 6, "title": "Paris Cafe Wali", "country": "French", "genre": "Romance", "year": 2024, "rating": 8.2, "dur": "1h 39m", "audio": ["French", "English"], "subs": ["English", "Urdu", "French", "Hindi"], "cast": "Louis Martin, Camille Dubois", "story": "Paris ke cafe mein roz milne walay do log. (Sample)", "pic": "__PIC6__", "views": 715}, {"id": 7, "title": "Beyond The Red Planet", "country": "Hollywood", "genre": "Sci-Fi", "year": 2025, "rating": 8.5, "dur": "2h 18m", "audio": ["English", "Urdu", "Hindi"], "subs": ["English", "Urdu", "Hindi", "Tamil", "French"], "cast": "Jack Carter, Emma Wilson", "story": "Mars mission par phansi team ki wapsi ki koshish. (Sample)", "pic": "__PIC7__", "views": 678}, {"id": 8, "title": "Neon Rain Detective", "country": "Korean", "genre": "Thriller", "year": 2024, "rating": 8.9, "dur": "2h 04m", "audio": ["Korean", "English", "Urdu"], "subs": ["English", "Urdu", "Hindi", "Korean"], "cast": "Min-jun Kim, Ha-eun Choi", "story": "Barish bhari raaton mein ek detective purana case kholta hai. (Sample)", "pic": "__PIC8__", "views": 641}, {"id": 9, "title": "Chennai Street King", "country": "Indian", "genre": "Action", "year": 2023, "rating": 8.1, "dur": "2h 15m", "audio": ["Tamil", "Hindi", "Urdu"], "subs": ["English", "Urdu", "Hindi", "Tamil"], "cast": "Arun Vijay, Divya Menon", "story": "Chennai ki galiyon ka hero apne mohallay ke liye khara hota hai. (Sample)", "pic": "__PIC9__", "views": 604}, {"id": 10, "title": "Karachi Bazaar Comedy", "country": "Pakistani", "genre": "Comedy", "year": 2024, "rating": 8.3, "dur": "1h 52m", "audio": ["Urdu"], "subs": ["English", "Urdu", "Hindi"], "cast": "Bilal Qureshi, Sana Javed, Ustad Rafiq", "story": "Bazaar ke dukaan-daar ki hansi bhari uljhanein. (Sample)", "pic": "__PIC10__", "views": 567}, {"id": 11, "title": "Bamboo Samurai", "country": "Japanese", "genre": "Drama", "year": 2021, "rating": 9.0, "dur": "2h 08m", "audio": ["Japanese"], "subs": ["English", "Urdu", "Japanese"], "cast": "Kenji Mori, Aiko Fujita", "story": "Ek samurai izzat aur aman ke darmiyan phansa hai. (Sample)", "pic": "__PIC11__", "views": 530}, {"id": 12, "title": "Haveli Ka Raaz", "country": "Indian", "genre": "Mystery", "year": 2022, "rating": 8.0, "dur": "2h 01m", "audio": ["Hindi", "Urdu"], "subs": ["English", "Urdu", "Hindi", "Tamil"], "cast": "Rohan Kapoor, Ananya Iyer", "story": "Purani haveli ka band kamra aur sau saal purana raaz. (Sample)", "pic": "__PIC12__", "views": 493}, {"id": 13, "title": "Balloon Village", "country": "French", "genre": "Animation", "year": 2023, "rating": 8.6, "dur": "1h 31m", "audio": ["French", "English", "Urdu"], "subs": ["English", "Urdu", "French", "Hindi"], "cast": "Pierre Lefevre, Marie Blanc", "story": "Ghubbaron walay gaon ki rang birangi sair, bachon ke liye. (Sample)", "pic": "__PIC13__", "views": 456}, {"id": 14, "title": "Cappadocia Mohabbat", "country": "Turkish", "genre": "Romance", "year": 2024, "rating": 8.4, "dur": "1h 55m", "audio": ["Turkish", "Urdu"], "subs": ["English", "Urdu", "Turkish", "Hindi"], "cast": "Deniz Arslan, Zeynep Aksoy", "story": "Cappadocia ke ghubbaron tale ek nayi mohabbat. (Sample)", "pic": "__PIC14__", "views": 419}, {"id": 15, "title": "Desert Rider", "country": "Hollywood", "genre": "Western", "year": 2020, "rating": 7.9, "dur": "2h 06m", "audio": ["English"], "subs": ["English", "Urdu", "Hindi", "French"], "cast": "Cole Bennett, Sarah Hayes", "story": "Sehra ka akela sawaar insaaf ki talash mein. (Sample)", "pic": "__PIC15__", "views": 382}, {"id": 16, "title": "Moon Palace Princess", "country": "Korean", "genre": "Fantasy", "year": 2025, "rating": 8.8, "dur": "2h 12m", "audio": ["Korean", "Urdu", "English"], "subs": ["English", "Urdu", "Hindi", "Korean", "Tamil"], "cast": "Soo-ah Lim, Tae-yang Yoon", "story": "Chand mahal ki shehzadi aur jaadu bhari duniya. (Sample)", "pic": "__PIC16__", "views": 345}];
+const LANGS=["English","Urdu","Hindi","Tamil","Korean","Japanese","French","Turkish"];
+const SUBLINES={English:"I will wait for you, no matter how long it takes.",Urdu:"Main tumhara intezaar karunga, chahe kitna hi waqt lage.",Hindi:"Main tumhara intezaar karunga, chahe kitna bhi samay lage.",Tamil:"Naan unakkaaga kaathiruppen, evvalavu neram aanalum.",Korean:"얼마나 오래 걸려도 당신을 기다릴게요.",Japanese:"どれだけ時間がかかっても、あなたを待ちます。",French:"Je t'attendrai, peu importe le temps que cela prendra.",Turkish:"Ne kadar sürerse sürsün seni bekleyeceğim."};
+
+const SUBLINES2={
+English:["I will wait for you, no matter how long it takes.","Look, the city lights are waking up.","We have to leave before the morning comes.","This night will change everything."],
+Urdu:["Main tumhara intezaar karunga, chahe kitna hi waqt lage.","Dekho, sheher ki roshniyan jag rahi hain.","Subah hone se pehle humein nikalna hoga.","Ye raat sab kuch badal degi."],
+Hindi:["Main tumhara intezaar karunga, chahe kitna bhi samay lage.","Dekho, sheher ki roshniyan jag rahi hain.","Subah hone se pehle humein nikalna hoga.","Ye raat sab kuch badal degi."],
+Tamil:["Naan unakkaaga kaathiruppen, evvalavu neram aanalum.","Paar, nagarathin vilakkugal ezhundhu varugindrana.","Vidiyum mun naam kelamba vendum.","Indha iravu ellavatraiyum maatrum."],
+Korean:["얼마나 오래 걸려도 당신을 기다릴게요.","보세요, 도시의 불빛이 깨어나고 있어요.","아침이 오기 전에 떠나야 해요.","이 밤이 모든 것을 바꿀 거예요."],
+Japanese:["どれだけ時間がかかっても、あなたを待ちます。","見て、街の明かりが目覚めている。","朝が来る前に出発しなければ。","この夜がすべてを変えるだろう。"],
+French:["Je t'attendrai, peu importe le temps que cela prendra.","Regarde, les lumières de la ville s'éveillent.","Nous devons partir avant le matin.","Cette nuit changera tout."],
+Turkish:["Ne kadar sürerse sürsün seni bekleyeceğim.","Bak, şehrin ışıkları uyanıyor.","Sabah olmadan gitmeliyiz.","Bu gece her şeyi değiştirecek."]};
+let extra=[];try{extra=JSON.parse(localStorage.getItem("movie-night_movies")||"[]")}catch(e){}
+let all=MOVIES.concat(extra);
+let watch=[];try{watch=JSON.parse(localStorage.getItem("movie-night_watch")||"[]")}catch(e){}
+let cont=[];try{cont=JSON.parse(localStorage.getItem("movie-night_cont")||"[]")}catch(e){}
+const $=id=>document.getElementById(id);
+function toast(m){$("toast").textContent=m;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function card(m){return `<article class="card" data-act="play" data-id="${m.id}" title="Click karein, movie chalegi" tabindex="0"><span class="playbadge">▶</span><img src="${m.pic}" alt="${esc(m.title)} sample poster"><div><b>${esc(m.title)}</b><div class="meta">${m.country} • ${m.genre} • ${m.year}<br>⭐ ${m.rating} • ${m.dur}<br>Audio: ${m.audio.join(", ")}<br>Subtitles: ${m.subs.join(", ")}</div></div></article>`}
+function fill(id,vals){const s=$(id);[...new Set(vals)].sort().forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
+fill("fCountry",all.map(m=>m.country));fill("fLang",LANGS);fill("fSub",LANGS);fill("fGenre",all.map(m=>m.genre));fill("fYear",all.map(m=>m.year));
+LANGS.forEach(l=>{let o=document.createElement("option");o.value=l;o.textContent="Subtitles: "+l;$("subLangTop").appendChild(o)});$("subLangTop").value="Urdu";
+function render(){
+ let q=$("search").value.toLowerCase(),c=$("fCountry").value,l=$("fLang").value,sb=$("fSub").value,g=$("fGenre").value,y=$("fYear").value;
+ let list=all.filter(m=>(!q||m.title.toLowerCase().includes(q))&&(!c||m.country==c)&&(!l||m.audio.includes(l))&&(!sb||m.subs.includes(sb))&&(!g||m.genre==g)&&(!y||m.year==y));
+ let sort=$("fSort").value;list.sort((a,b)=>sort=="title"?a.title.localeCompare(b.title):sort=="year"?b.year-a.year:b.rating-a.rating);
+ $("grid").innerHTML=list.length?list.map(card).join(""):"<p>Koi movie nahi mili, filter change karein.</p>";
+ $("count").textContent=list.length+" movies mili";
+ $("trendRow").innerHTML=[...all].sort((a,b)=>b.views-a.views).slice(0,8).map(card).join("");
+ $("topRow").innerHTML=[...all].sort((a,b)=>b.rating-a.rating).slice(0,8).map(card).join("");
+ $("watchRow").innerHTML=watch.length?all.filter(m=>watch.includes(m.id)).map(card).join(""):'<p class="meta">Watchlist khaali hai.</p>';
+ $("contRow").innerHTML=cont.length?all.filter(m=>cont.includes(m.id)).map(card).join(""):'<p class="meta">Abhi kuch nahi.</p>';
+}
+["search","fCountry","fLang","fSub","fGenre","fYear","fSort"].forEach(id=>$(id).addEventListener("input",render));
+function detail(id){let m=all.find(x=>x.id==id);if(!m)return;stopDemo();$("playerModal").style.display="none";
+ $("detailBox").innerHTML=`<button class="alt" data-act="closeDetail">✕ Band Karein</button><h2>${esc(m.title)}</h2>
+ <img src="${m.pic}" style="width:220px;border-radius:12px" alt="sample poster">
+ <p>${esc(m.story)}</p><p class="meta">${m.country} • ${m.genre} • ${m.year} • ⭐ ${m.rating} • ${m.dur}<br>Cast (sample): ${esc(m.cast)}<br>Audio: ${m.audio.join(", ")}<br>Subtitles: ${m.subs.join(", ")}</p>
+ <button data-act="play" data-id="${m.id}">▶ Play (Demo Player)</button>
+ <button class="alt" data-act="watch" data-id="${m.id}">${watch.includes(m.id)?"Watchlist se Hatayein":"🔖 Watchlist"}</button>`;
+ $("detailModal").style.display="flex";}
+let playing=null,subTimer=null,subIdx=0,demoRaf=null,demoPlaying=false,demoElapsed=0,demoT0=0,demoDur=30,demoImg=null;
+function stopDemo(){if(demoRaf)cancelAnimationFrame(demoRaf);demoRaf=null;demoPlaying=false;clearInterval(subTimer)}
+
+function drawChar(c,x,y,s,o){o=o||{};var walk=o.walk||0,sw=Math.sin(walk),bob=o.moving?Math.abs(Math.cos(walk))*3:Math.sin(walk*.35)*1.2,dir=o.dir||1,skin=o.skin||"#c68642",cloth=o.cloth||"#14532d",cloth2=o.cloth2||"#f5f0e1",hair=o.hair||"#1a120b";
+c.save();c.translate(x,y);c.scale(s*dir,s);
+c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(0,4,34,7,0,0,7);c.fill();
+c.translate(0,-bob);
+// legs: shalwar/trousers + shoes
+var l1=o.moving?sw*17:8,l2=o.moving?-sw*17:-8;
+function leg(off,front){c.strokeStyle=front?cloth2:"#d8cfb8";c.lineWidth=15;c.lineCap="round";c.beginPath();c.moveTo(off*.25,-58);c.quadraticCurveTo(off,-30,off,-4);c.stroke();c.fillStyle="#2b1a12";c.beginPath();c.ellipse(off+7,-2,13,5,0,0,7);c.fill()}
+leg(l2,false);leg(l1,true);
+// kurta body
+var grd=c.createLinearGradient(0,-132,0,-45);grd.addColorStop(0,cloth);grd.addColorStop(1,cloth);c.fillStyle=grd;
+c.beginPath();c.moveTo(-24,-128);c.quadraticCurveTo(0,-138,24,-128);c.lineTo(30,-48);c.quadraticCurveTo(0,-40,-30,-48);c.closePath();c.fill();
+c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=2;c.beginPath();c.moveTo(0,-130);c.lineTo(0,-52);c.stroke();
+c.fillStyle="#fff";[-118,-104,-90].forEach(function(by){c.beginPath();c.arc(0,by,2.4,0,7);c.fill()});
+if(o.waistcoat){c.fillStyle=o.waistcoat;c.beginPath();c.moveTo(-24,-128);c.lineTo(-5,-132);c.lineTo(-8,-58);c.lineTo(-29,-50);c.closePath();c.fill();c.beginPath();c.moveTo(24,-128);c.lineTo(5,-132);c.lineTo(8,-58);c.lineTo(29,-50);c.closePath();c.fill();c.strokeStyle="#d4af37";c.lineWidth=2;c.beginPath();c.moveTo(-6,-130);c.lineTo(-9,-58);c.moveTo(6,-130);c.lineTo(9,-58);c.stroke()}
+// arms with sleeves + hands
+function arm(side){var shx=side*23,shy=-122,hx,hy;
+ if(o.gesture==="point"&&side>0){hx=52;hy=-112+Math.sin(walk*.6)*3}
+ else if(o.gesture==="wave"&&side>0){hx=44;hy=-158+Math.sin(walk*1.4)*7}
+ else if(o.gesture==="hold"&&side>0){hx=34;hy=-86}
+ else if(o.gesture==="talk"&&side>0){hx=40;hy=-96+Math.sin(walk*1.2)*8}
+ else{hx=side*34+(o.moving?-side*sw*13:side*3);hy=-72+(o.moving?Math.cos(walk)*4:0)}
+ c.strokeStyle=cloth;c.lineWidth=13;c.lineCap="round";c.beginPath();c.moveTo(shx,shy);c.quadraticCurveTo((shx+hx)/2+side*5,(shy+hy)/2,hx,hy);c.stroke();
+ c.fillStyle=skin;c.beginPath();c.arc(hx,hy,7,0,7);c.fill();
+ if(o.gesture==="hold"&&side>0){c.fillStyle="#fff8e7";c.save();c.translate(hx+8,hy-4);c.rotate(-.18);c.fillRect(-13,-9,26,18);c.strokeStyle="#c0392b";c.lineWidth=2;c.strokeRect(-13,-9,26,18);c.beginPath();c.moveTo(-13,-9);c.lineTo(0,2);c.lineTo(13,-9);c.stroke();c.restore()}
+}
+arm(-1);arm(1);
+if(o.dupatta){c.fillStyle=o.dupatta;c.globalAlpha=.92;c.beginPath();c.moveTo(-25,-126);c.quadraticCurveTo(18,-112,27,-70);c.lineTo(14,-62);c.quadraticCurveTo(2,-96,-28,-108);c.closePath();c.fill();c.globalAlpha=1}
+// neck + face
+c.fillStyle=skin;c.fillRect(-7,-142,14,16);
+c.beginPath();c.ellipse(0,-158,21,25,0,0,7);c.fill();
+c.beginPath();c.arc(-21,-156,5,0,7);c.arc(21,-156,5,0,7);c.fill();
+if(o.female){
+ if(o.hijab){c.fillStyle=o.hijab;c.beginPath();c.ellipse(0,-162,27,31,0,Math.PI*.95,Math.PI*2.05);c.quadraticCurveTo(28,-118,18,-112);c.lineTo(-18,-112);c.quadraticCurveTo(-28,-118,-27,-150);c.closePath();c.fill();c.fillStyle=skin;c.beginPath();c.ellipse(0,-156,18,22,0,0,7);c.fill()}
+ else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-168,23,20,0,Math.PI,0);c.quadraticCurveTo(24,-128,17,-116);c.lineTo(12,-150);c.lineTo(-12,-150);c.lineTo(-17,-116);c.quadraticCurveTo(-24,-128,-23,-160);c.closePath();c.fill();c.fillStyle=o.dupatta||"#0f766e";c.beginPath();c.ellipse(0,-176,24,13,0,Math.PI,0);c.quadraticCurveTo(26,-140,20,-124);c.lineTo(14,-124);c.quadraticCurveTo(18,-152,0,-166);c.quadraticCurveTo(-18,-152,-14,-124);c.lineTo(-20,-124);c.quadraticCurveTo(-26,-140,-24,-168);c.fill()}
+}else{
+ c.fillStyle=hair;c.beginPath();c.ellipse(0,-172,22,15,0,Math.PI,0);c.quadraticCurveTo(20,-160,15,-162);c.quadraticCurveTo(0,-172,-15,-162);c.quadraticCurveTo(-20,-160,-22,-168);c.fill();
+ if(o.cap){c.fillStyle="#f8f5ec";c.beginPath();c.ellipse(0,-178,20,11,0,Math.PI,0);c.fill();c.fillRect(-20,-179,40,5)}
+ if(o.beard){c.fillStyle=o.beard;c.beginPath();c.ellipse(0,-140,16,13,0,0,Math.PI);c.quadraticCurveTo(0,-128,-16,-140);c.fill()}
+}
+// face features
+var blink=(Math.floor(walk*1.7)%47===0);
+c.strokeStyle="#241611";c.lineWidth=2.4;c.lineCap="round";
+c.beginPath();c.moveTo(-13,-166);c.quadraticCurveTo(-8,-169,-3,-166);c.moveTo(3,-166);c.quadraticCurveTo(8,-169,13,-166);c.stroke();
+c.fillStyle="#1c1008";
+if(blink){c.beginPath();c.moveTo(-12,-157);c.lineTo(-4,-157);c.moveTo(4,-157);c.lineTo(12,-157);c.stroke()}
+else{c.beginPath();c.ellipse(-8,-157,3,4,0,0,7);c.ellipse(8,-157,3,4,0,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(-7,-158,1,0,7);c.arc(9,-158,1,0,7);c.fill()}
+c.strokeStyle="rgba(90,45,20,.7)";c.lineWidth=1.8;c.beginPath();c.moveTo(1,-155);c.quadraticCurveTo(4,-148,0,-146);c.stroke();
+c.fillStyle="rgba(230,120,110,.35)";c.beginPath();c.ellipse(-14,-146,5,3,0,0,7);c.ellipse(14,-146,5,3,0,0,7);c.fill();
+var talk=o.talking?Math.abs(Math.sin(walk*2.2))*5:0;
+if(o.expr==="surprise"){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-139,5,7,0,0,7);c.fill()}
+else if(talk>1){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-140,7,3+talk,0,0,7);c.fill();c.fillStyle="#fff";c.fillRect(-6,-143,12,3)}
+else{c.strokeStyle="#7c2d1e";c.lineWidth=2.6;c.beginPath();c.arc(0,-143,8,.25,Math.PI-.25);c.stroke()}
+if(o.female){c.fillStyle="#d4af37";c.beginPath();c.arc(-21,-148,2.6,0,7);c.arc(21,-148,2.6,0,7);c.fill()}
+c.restore()}
+function drawCloseup(c,x,y,s,o){o=o||{};c.save();c.translate(x,y);c.scale(s*(o.dir||1),s);
+var skin=o.skin||"#c68642",cloth=o.cloth||"#14532d",hair=o.hair||"#1a120b";
+c.fillStyle=cloth;c.beginPath();c.moveTo(-95,150);c.quadraticCurveTo(-88,42,-38,22);c.lineTo(38,22);c.quadraticCurveTo(88,42,95,150);c.closePath();c.fill();
+if(o.waistcoat){c.fillStyle=o.waistcoat;c.beginPath();c.moveTo(-70,150);c.quadraticCurveTo(-62,48,-18,26);c.lineTo(-6,150);c.closePath();c.fill();c.beginPath();c.moveTo(70,150);c.quadraticCurveTo(62,48,18,26);c.lineTo(6,150);c.closePath();c.fill()}
+if(o.dupatta){c.fillStyle=o.dupatta;c.beginPath();c.moveTo(-80,150);c.quadraticCurveTo(30,70,82,118);c.lineTo(70,150);c.quadraticCurveTo(0,104,-62,150);c.closePath();c.fill()}
+c.fillStyle=skin;c.fillRect(-17,-6,34,42);
+c.beginPath();c.ellipse(0,-62,52,64,0,0,7);c.fill();
+c.beginPath();c.arc(-52,-58,10,0,7);c.arc(52,-58,10,0,7);c.fill();
+if(o.female){
+ if(o.hijab){c.fillStyle=o.hijab;c.beginPath();c.ellipse(0,-72,66,76,0,Math.PI*.95,Math.PI*2.05);c.quadraticCurveTo(66,10,42,24);c.lineTo(-42,24);c.quadraticCurveTo(-66,10,-65,-52);c.closePath();c.fill();c.fillStyle=skin;c.beginPath();c.ellipse(0,-58,44,56,0,0,7);c.fill()}
+ else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-92,56,42,0,Math.PI,0);c.quadraticCurveTo(58,-8,42,26);c.lineTo(30,-58);c.lineTo(-30,-58);c.lineTo(-42,26);c.quadraticCurveTo(-58,-8,-56,-80);c.closePath();c.fill();c.fillStyle=o.dupatta||"#0f766e";c.beginPath();c.ellipse(0,-108,58,30,0,Math.PI,0);c.quadraticCurveTo(62,-38,48,6);c.lineTo(36,2);c.quadraticCurveTo(44,-72,0,-94);c.quadraticCurveTo(-44,-72,-36,2);c.lineTo(-48,6);c.quadraticCurveTo(-62,-38,-58,-100);c.fill()}
+}else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-104,54,34,0,Math.PI,0);c.quadraticCurveTo(48,-82,34,-88);c.quadraticCurveTo(0,-104,-34,-88);c.quadraticCurveTo(-48,-82,-54,-96);c.fill();
+ if(o.cap){c.fillStyle="#f8f5ec";c.beginPath();c.ellipse(0,-116,50,24,0,Math.PI,0);c.fill();c.fillRect(-50,-118,100,10)}
+ if(o.beard){c.fillStyle=o.beard;c.beginPath();c.ellipse(0,-18,40,32,0,0,Math.PI);c.quadraticCurveTo(0,12,-40,-18);c.fill()}}
+c.strokeStyle="#241611";c.lineWidth=5;c.lineCap="round";
+c.beginPath();c.moveTo(-32,-82);c.quadraticCurveTo(-20,-88,-8,-82);c.moveTo(8,-82);c.quadraticCurveTo(20,-88,32,-82);c.stroke();
+c.fillStyle="#1c1008";c.beginPath();c.ellipse(-20,-64,6,8,0,0,7);c.ellipse(20,-64,6,8,0,0,7);c.fill();
+c.fillStyle="#fff";c.beginPath();c.arc(-18,-67,2,0,7);c.arc(22,-67,2,0,7);c.fill();
+c.strokeStyle="rgba(90,45,20,.7)";c.lineWidth=4;c.beginPath();c.moveTo(2,-60);c.quadraticCurveTo(8,-42,0,-38);c.stroke();
+c.fillStyle="rgba(230,120,110,.35)";c.beginPath();c.ellipse(-34,-38,11,6,0,0,7);c.ellipse(34,-38,11,6,0,0,7);c.fill();
+var talk=o.talking?Math.abs(Math.sin((o.walk||0)*2.2))*10:0;
+if(talk>2){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-24,15,7+talk,0,0,7);c.fill();c.fillStyle="#fff";c.fillRect(-13,-31,26,6)}
+else{c.strokeStyle="#7c2d1e";c.lineWidth=5;c.beginPath();c.arc(0,-32,18,.25,Math.PI-.25);c.stroke()}
+c.restore()}
+
+function personDemo(x,y,s,color,walk,opts){let c=$("demoCanvas");if(!c)return;let ctx=c.getContext("2d");opts=opts||{};
+ if(!opts.cloth){ if(color==="#ffd166")opts={female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c"}; else opts={cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45"} }
+ opts.walk=walk;drawChar(ctx,x,y,s,opts)}
+function drawDemo(t){let c=$("demoCanvas");if(!c||!playing)return;let x=c.getContext("2d"),W=960,H=540;
+ let palettes=[["#0b1e4b","#7b2d8b"],["#12355b","#1d7874"],["#3a0ca3","#e50914"],["#7f4f24","#ddb892"],["#0d3b2e","#2a9d8f"],["#22223b","#9a3412"]];
+ let pal=palettes[(playing.id||1)%palettes.length];let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(demoImg&&demoImg.complete&&demoImg.naturalWidth){let zoom=1.08+Math.sin(t*.18)*.05,pan=Math.sin(t*.22)*28;x.save();x.globalAlpha=.55;x.drawImage(demoImg,-40+pan,-30,W*zoom,H*zoom);x.restore();x.fillStyle="rgba(0,0,0,.35)";x.fillRect(0,0,W,H)}
+ x.fillStyle="#f8f3d4";x.beginPath();x.arc(810+Math.sin(t*.3)*16,88,40,0,7);x.fill();
+ x.fillStyle="#fff";for(let i=0;i<70;i++){x.globalAlpha=.35+((i*37)%60)/100;x.fillRect((i*167+t*8)%W,(i*53)%230,2,2)}x.globalAlpha=1;
+ for(let layer=0;layer<2;layer++){x.fillStyle=layer?"rgba(8,10,24,.92)":"rgba(16,20,42,.75)";x.beginPath();x.moveTo(0,H);for(let px=0;px<=W;px+=40)x.lineTo(px,360+layer*52+Math.sin(px*.01+t*(.25+layer*.2)+layer*2)*24);x.lineTo(W,H);x.fill()}
+ x.fillStyle="rgba(0,0,0,.85)";for(let b=0;b<8;b++){let bx=((b*150-(t*(18+b*3))%150)+W)%(W+120)-60;x.fillRect(bx,300+(b%3)*24,86,150);x.fillStyle="#ffd166";for(let wy=0;wy<3;wy++)for(let wx=0;wx<2;wx++)if((b+wy+wx)%2)x.fillRect(bx+14+wx*34,322+(b%3)*24+wy*36,16,20);x.fillStyle="rgba(0,0,0,.85)"}
+ if(/Horror|Thriller|Crime|Noir/i.test(playing.genre||"")){x.strokeStyle="rgba(188,216,255,.8)";x.lineWidth=2;x.beginPath();for(let d=0;d<110;d++){let dx=(d*73+t*240)%W,dy=(d*97+t*500)%H;x.moveTo(dx,dy);x.lineTo(dx-7,dy+22)}x.stroke()}
+ let phase=Math.floor(t/7.5)%4,lt2=t%7.5;
+ if(phase===1||phase===3){ // dialogue close-up
+   x.fillStyle="rgba(0,0,0,.45)";x.fillRect(0,0,W,H);
+   let maleTalk=phase===1;
+   drawCloseup(x,300,390,1.55,{cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45",dir:1,walk:t*4,talking:maleTalk});
+   drawCloseup(x,660,390,1.55,{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",dir:-1,walk:t*4+2,talking:!maleTalk});
+ }else{
+   let px=240+Math.min(1,lt2/3)*190,meet=lt2>3.4;
+   personDemo(meet?430:px,508,1.12,"#e50914",t*8,{cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45",moving:!meet,dir:1,gesture:meet?"talk":null,talking:meet});
+   personDemo(meet?535:720-Math.min(1,lt2/3)*190,508,1.08,"#ffd166",t*8+1.6,{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",moving:!meet,dir:-1,gesture:meet?"hold":null});
+ }
+ if(t<3){x.fillStyle="#fff";x.font="900 42px Arial";x.textAlign="center";x.shadowColor="#000";x.shadowBlur=12;x.fillText(playing.title,W/2,120);x.shadowBlur=0}
+ let fade=(t%7.5);if(fade<.35){x.fillStyle="rgba(0,0,0,"+(1-fade/.35)+")";x.fillRect(0,0,W,H)}
+}
+function demoTick(now){if(!playing||!$("demoCanvas"))return;if(demoPlaying){demoElapsed=(now-demoT0)/1000;if(demoElapsed>=demoDur){demoElapsed=demoDur;demoPlaying=false;let b=$("demoPlayBtn");if(b)b.textContent="▶ Play"}}
+ drawDemo(demoElapsed);showSub();
+ let bar=$("demoBar");if(bar)bar.style.width=(demoElapsed/demoDur*100)+"%";
+ let tm=$("demoTime");if(tm)tm.textContent="0:"+String(Math.floor(demoElapsed)).padStart(2,"0")+" / 0:"+demoDur+" (Demo cut)";
+ demoRaf=requestAnimationFrame(demoTick)}
+function play(id){let m=all.find(x=>x.id==id);if(!m)return;playing=m;subIdx=0;stopDemo();
+ if(!cont.includes(id)){cont.unshift(id);localStorage.setItem("movie-night_cont",JSON.stringify(cont))}
+ let opts=m.subs.map(l=>`<option ${l==$("subLangTop").value?"selected":""}>${l}</option>`).join("");
+ let audio=m.audio.map(l=>`<option>${l}</option>`).join("");
+ demoImg=new Image();demoImg.src=m.pic;
+ $("playerBox").innerHTML=`<button class="alt" data-act="closePlayer">✕ Band Karein</button><h2>${esc(m.title)}</h2>
+ <div class="player letterbox"><span class="demotag">DEMO</span><canvas id="demoCanvas" width="960" height="540"></canvas><div class="subtitle" id="subLine"></div></div>
+ <div class="progress"><i id="demoBar"></i></div>
+ <div class="controls"><button id="demoPlayBtn">⏸ Pause</button><button class="alt" id="demoRestart">↺ Restart</button><span class="meta" id="demoTime"></span>
+ <label>Audio <select id="audioSel">${audio}</select></label>
+ <label>Subtitles <select id="subSel">${opts}</select></label>
+ <button data-act="toggleSub">Subtitles On/Off</button>
+ <button class="alt" data-act="detail" data-id="${m.id}">Details</button></div>
+ <p class="meta">${esc(m.country)} • ${esc(m.genre)} • ${m.year} — Demo scene chal raha hai. Asal streaming licensed content/backend se hogi.</p>`;
+ $("detailModal").style.display="none";$("playerModal").style.display="flex";render();
+ demoElapsed=0;demoPlaying=true;demoT0=performance.now();demoRaf=requestAnimationFrame(demoTick);
+ $("subSel").addEventListener("change",showSub);
+ $("demoPlayBtn").addEventListener("click",function(){if(demoPlaying){demoPlaying=false;this.textContent="▶ Play"}else{if(demoElapsed>=demoDur)demoElapsed=0;demoT0=performance.now()-demoElapsed*1000;demoPlaying=true;this.textContent="⏸ Pause"}});
+ $("demoRestart").addEventListener("click",function(){demoElapsed=0;demoT0=performance.now();demoPlaying=true;$("demoPlayBtn").textContent="⏸ Pause"});}
+function showSub(){let s=$("subSel"),line=$("subLine");if(!s||!line||!playing)return;let lines=SUBLINES2[s.value]||SUBLINES2.English;let idx=Math.min(lines.length-1,Math.floor(demoElapsed/(demoDur/lines.length)));if(line.dataset.keep!="1")line.style.display="block";line.textContent=lines[idx];}
+function playClassic(title,embed,url){stopDemo();playing=null;if(!embed&&url)window.open(url,"_blank","noopener");
+ $("playerBox").innerHTML=`<button class="alt" data-act="closePlayer">✕ Band Karein</button><h2>${esc(title)}</h2>`+
+ (embed?`<div class="player"><iframe src="${embed}" title="${esc(title)}" allowfullscreen allow="autoplay; fullscreen"></iframe></div><p class="meta">Legal public-domain classic — archive.org se chal rahi hai. Player mein play dabayein agar auto start na ho.</p>`
+ :`<p>Ye legal public-domain classic archive.org par khulegi.</p><p><a class="watch" target="_blank" rel="noopener" href="${url}" style="display:inline-block;background:#e50914;color:#fff;text-decoration:none;padding:11px 16px;border-radius:8px;font-weight:800">▶ Watch — archive.org</a></p>`);
+ $("detailModal").style.display="none";$("playerModal").style.display="flex";}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-act]");if(!b)return;let a=b.dataset.act,id=+b.dataset.id;
+ if(a=="detail")detail(id); if(a=="play")play(id);
+ if(a=="closeDetail")$("detailModal").style.display="none";
+ if(a=="closePlayer"){$("playerModal").style.display="none";stopDemo();$("playerBox").innerHTML=""}
+ if(a=="toggleSub"){let l=$("subLine");let off=l.style.display!="none";l.style.display=off?"none":"block";l.dataset.keep=off?"1":"0"}
+ if(a=="watch"){watch=watch.includes(id)?watch.filter(x=>x!=id):watch.concat(id);localStorage.setItem("movie-night_watch",JSON.stringify(watch));toast("Watchlist update ho gayi");detail(id);render()}
+ if(a=="scrollMovies")$("movies").scrollIntoView({behavior:"smooth"});
+ if(a=="plan")toast(b.dataset.v+" plan demo hai — asal payment backend se hogi");
+ if(a=="login"){if($("aUser").value=="admin"&&$("aPass").value=="admin123"){$("adminBox").style.display="none";$("adminPanel").style.display="block";toast("Admin login ho gaya")}else toast("Ghalat username/password")}
+ if(a=="logout"){$("adminPanel").style.display="none";$("adminBox").style.display="block"}
+ if(a=="addMovie"){let t=$("nTitle").value.trim();if(!t){toast("Title likhein");return}
+  let m={id:Date.now(),title:t,country:$("nCountry").value||"Pakistani",genre:$("nGenre").value||"Drama",year:+$("nYear").value||2025,rating:8.0,dur:"2h 00m",
+  audio:$("nAudio").value.split(",").map(x=>x.trim()).filter(Boolean),subs:$("nSubs").value.split(",").map(x=>x.trim()).filter(Boolean),
+  cast:"Sample Cast",story:"Admin ki add ki hui sample movie.",pic:MOVIES[0].pic,views:100};
+  if(!m.audio.length)m.audio=["Urdu"];if(!m.subs.length)m.subs=["English","Urdu"];
+  extra.push(m);all.push(m);localStorage.setItem("movie-night_movies",JSON.stringify(extra));$("adminMsg").textContent="Movie add ho gayi: "+t;render();toast("Movie add ho gayi")}});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"){let b=e.target.closest&&e.target.closest("[data-act=play]");if(b)play(+b.dataset.id)}});
+document.addEventListener("click",e=>{let c=e.target.closest("[data-classic]");if(c)playClassic(c.dataset.title,c.dataset.embed,c.dataset.url)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"){let c=e.target.closest&&e.target.closest("[data-classic]");if(c)playClassic(c.dataset.title,c.dataset.embed,c.dataset.url)}});
+render();
+</script>
+<script>
+(function(){
+var FILMS=[
+{id:"train",title:"Chandni Raat Ki Train",emoji:"🚂",bg:"linear-gradient(160deg,#0b1e4b,#7b2d8b)",dur:24,theme:"train",desc:"Chandni raat mein ek train, do ajnabi, aur ek purana khat.",
+ lines:[["Urdu","Train chalne wali hai... kya tum bhi Lahore ja rahi ho?","English","The train is about to leave... are you going to Lahore too?","Hindi","Train chalne wali hai... kya tum bhi Lahore ja rahi ho?"],
+ ["Urdu","Haan, aur ye khat mujhe wahan kisi ko dena hai.","English","Yes, and I must deliver this letter to someone there.","Hindi","Haan, aur ye khat mujhe wahan kisi ko dena hai."],
+ ["Urdu","Chand dekho, raat kitni khoobsurat hai.","English","Look at the moon, what a beautiful night.","Hindi","Chaand dekho, raat kitni khoobsurat hai."],
+ ["Urdu","Shayad ye safar hum dono ki kahani badal de.","English","Maybe this journey will change both our stories.","Hindi","Shayad ye safar hum dono ki kahani badal de."]]},
+{id:"rain",title:"Karachi Ki Barish",emoji:"🌧",bg:"linear-gradient(160deg,#12355b,#1d7874)",dur:24,theme:"rain",desc:"Barish mein bheegti Karachi ki sadak, chai ka dhaba aur ek chhoti si mulaqat.",
+ lines:[["Urdu","Barish tez ho gayi hai, chai pi lo gi?","English","The rain is heavy now, will you have some tea?","Hindi","Barish tez ho gayi hai, chai pi lo gi?"],
+ ["Urdu","Karachi ki barish aur garam chai, best combination!","English","Karachi rain and hot tea, the best combination!","Hindi","Karachi ki barish aur garam chai, best combination!"],
+ ["Urdu","Dekho, sadak par roshniyan kese chamak rahi hain.","English","Look how the lights are shining on the wet road.","Hindi","Dekho, sadak par roshniyan kaise chamak rahi hain."],
+ ["Urdu","Barish ruk gayi... lekin ye shaam yaad rahegi.","English","The rain has stopped... but this evening will be remembered.","Hindi","Barish ruk gayi... lekin ye shaam yaad rahegi."]]},
+{id:"desert",title:"Sehra Ka Qafila",emoji:"🐪",bg:"linear-gradient(160deg,#7f4f24,#ddb892)",dur:24,theme:"desert",desc:"Sehra mein chalta qafila, oont, ret ke teelay aur door ek nakhlistan.",
+ lines:[["Urdu","Qafila chalo, suraj dhalne se pehle manzil par pohanchna hai.","English","Move, caravan, we must reach before sunset.","Hindi","Qafila chalo, suraj dhalne se pehle manzil par pahunchna hai."],
+ ["Urdu","Ret ke teelay kitne bare hain, hawa bhi tez hai.","English","The sand dunes are huge, and the wind is strong.","Hindi","Ret ke teelay kitne bade hain, hawa bhi tez hai."],
+ ["Urdu","Woh dekho, door nakhlistan nazar aa raha hai!","English","Look, an oasis is visible in the distance!","Hindi","Woh dekho, door nakhlistan nazar aa raha hai!"],
+ ["Urdu","Hum pohanch gaye. Sehra ne humein sabr sikha diya.","English","We have arrived. The desert taught us patience.","Hindi","Hum pahunch gaye. Sehra ne humein sabr sikha diya."]]}
+];
+var grid=document.getElementById("shortGrid");
+FILMS.forEach(function(f,i){
+ var d=document.createElement("div");d.className="shortcard";
+ d.innerHTML='<div class="thumb" style="background:'+f.bg+'">'+f.emoji+'</div><h3>'+f.title+'</h3><p class="meta">'+f.desc+'<br>Original animated short · '+f.dur+' seconds demo cut · Subtitles: Urdu / English / Hindi</p>';
+ var b=document.createElement("button");b.textContent="▶ Play Movie";b.setAttribute("data-film",i);
+ b.addEventListener("click",function(ev){ev.stopPropagation();startFilm(i)});d.appendChild(b);d.addEventListener("click",function(){startFilm(i)});d.setAttribute("tabindex","0");d.title="Click karein, movie chalegi";grid.appendChild(d);
+});
+var cur=null,t0=0,elapsed=0,playing=false,raf=null;
+var cv=document.getElementById("filmCanvas"),ctx=cv.getContext("2d");
+
+function drawChar(c,x,y,s,o){o=o||{};var walk=o.walk||0,sw=Math.sin(walk),bob=o.moving?Math.abs(Math.cos(walk))*3:Math.sin(walk*.35)*1.2,dir=o.dir||1,skin=o.skin||"#c68642",cloth=o.cloth||"#14532d",cloth2=o.cloth2||"#f5f0e1",hair=o.hair||"#1a120b";
+c.save();c.translate(x,y);c.scale(s*dir,s);
+c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(0,4,34,7,0,0,7);c.fill();
+c.translate(0,-bob);
+// legs: shalwar/trousers + shoes
+var l1=o.moving?sw*17:8,l2=o.moving?-sw*17:-8;
+function leg(off,front){c.strokeStyle=front?cloth2:"#d8cfb8";c.lineWidth=15;c.lineCap="round";c.beginPath();c.moveTo(off*.25,-58);c.quadraticCurveTo(off,-30,off,-4);c.stroke();c.fillStyle="#2b1a12";c.beginPath();c.ellipse(off+7,-2,13,5,0,0,7);c.fill()}
+leg(l2,false);leg(l1,true);
+// kurta body
+var grd=c.createLinearGradient(0,-132,0,-45);grd.addColorStop(0,cloth);grd.addColorStop(1,cloth);c.fillStyle=grd;
+c.beginPath();c.moveTo(-24,-128);c.quadraticCurveTo(0,-138,24,-128);c.lineTo(30,-48);c.quadraticCurveTo(0,-40,-30,-48);c.closePath();c.fill();
+c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=2;c.beginPath();c.moveTo(0,-130);c.lineTo(0,-52);c.stroke();
+c.fillStyle="#fff";[-118,-104,-90].forEach(function(by){c.beginPath();c.arc(0,by,2.4,0,7);c.fill()});
+if(o.waistcoat){c.fillStyle=o.waistcoat;c.beginPath();c.moveTo(-24,-128);c.lineTo(-5,-132);c.lineTo(-8,-58);c.lineTo(-29,-50);c.closePath();c.fill();c.beginPath();c.moveTo(24,-128);c.lineTo(5,-132);c.lineTo(8,-58);c.lineTo(29,-50);c.closePath();c.fill();c.strokeStyle="#d4af37";c.lineWidth=2;c.beginPath();c.moveTo(-6,-130);c.lineTo(-9,-58);c.moveTo(6,-130);c.lineTo(9,-58);c.stroke()}
+// arms with sleeves + hands
+function arm(side){var shx=side*23,shy=-122,hx,hy;
+ if(o.gesture==="point"&&side>0){hx=52;hy=-112+Math.sin(walk*.6)*3}
+ else if(o.gesture==="wave"&&side>0){hx=44;hy=-158+Math.sin(walk*1.4)*7}
+ else if(o.gesture==="hold"&&side>0){hx=34;hy=-86}
+ else if(o.gesture==="talk"&&side>0){hx=40;hy=-96+Math.sin(walk*1.2)*8}
+ else{hx=side*34+(o.moving?-side*sw*13:side*3);hy=-72+(o.moving?Math.cos(walk)*4:0)}
+ c.strokeStyle=cloth;c.lineWidth=13;c.lineCap="round";c.beginPath();c.moveTo(shx,shy);c.quadraticCurveTo((shx+hx)/2+side*5,(shy+hy)/2,hx,hy);c.stroke();
+ c.fillStyle=skin;c.beginPath();c.arc(hx,hy,7,0,7);c.fill();
+ if(o.gesture==="hold"&&side>0){c.fillStyle="#fff8e7";c.save();c.translate(hx+8,hy-4);c.rotate(-.18);c.fillRect(-13,-9,26,18);c.strokeStyle="#c0392b";c.lineWidth=2;c.strokeRect(-13,-9,26,18);c.beginPath();c.moveTo(-13,-9);c.lineTo(0,2);c.lineTo(13,-9);c.stroke();c.restore()}
+}
+arm(-1);arm(1);
+if(o.dupatta){c.fillStyle=o.dupatta;c.globalAlpha=.92;c.beginPath();c.moveTo(-25,-126);c.quadraticCurveTo(18,-112,27,-70);c.lineTo(14,-62);c.quadraticCurveTo(2,-96,-28,-108);c.closePath();c.fill();c.globalAlpha=1}
+// neck + face
+c.fillStyle=skin;c.fillRect(-7,-142,14,16);
+c.beginPath();c.ellipse(0,-158,21,25,0,0,7);c.fill();
+c.beginPath();c.arc(-21,-156,5,0,7);c.arc(21,-156,5,0,7);c.fill();
+if(o.female){
+ if(o.hijab){c.fillStyle=o.hijab;c.beginPath();c.ellipse(0,-162,27,31,0,Math.PI*.95,Math.PI*2.05);c.quadraticCurveTo(28,-118,18,-112);c.lineTo(-18,-112);c.quadraticCurveTo(-28,-118,-27,-150);c.closePath();c.fill();c.fillStyle=skin;c.beginPath();c.ellipse(0,-156,18,22,0,0,7);c.fill()}
+ else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-168,23,20,0,Math.PI,0);c.quadraticCurveTo(24,-128,17,-116);c.lineTo(12,-150);c.lineTo(-12,-150);c.lineTo(-17,-116);c.quadraticCurveTo(-24,-128,-23,-160);c.closePath();c.fill();c.fillStyle=o.dupatta||"#0f766e";c.beginPath();c.ellipse(0,-176,24,13,0,Math.PI,0);c.quadraticCurveTo(26,-140,20,-124);c.lineTo(14,-124);c.quadraticCurveTo(18,-152,0,-166);c.quadraticCurveTo(-18,-152,-14,-124);c.lineTo(-20,-124);c.quadraticCurveTo(-26,-140,-24,-168);c.fill()}
+}else{
+ c.fillStyle=hair;c.beginPath();c.ellipse(0,-172,22,15,0,Math.PI,0);c.quadraticCurveTo(20,-160,15,-162);c.quadraticCurveTo(0,-172,-15,-162);c.quadraticCurveTo(-20,-160,-22,-168);c.fill();
+ if(o.cap){c.fillStyle="#f8f5ec";c.beginPath();c.ellipse(0,-178,20,11,0,Math.PI,0);c.fill();c.fillRect(-20,-179,40,5)}
+ if(o.beard){c.fillStyle=o.beard;c.beginPath();c.ellipse(0,-140,16,13,0,0,Math.PI);c.quadraticCurveTo(0,-128,-16,-140);c.fill()}
+}
+// face features
+var blink=(Math.floor(walk*1.7)%47===0);
+c.strokeStyle="#241611";c.lineWidth=2.4;c.lineCap="round";
+c.beginPath();c.moveTo(-13,-166);c.quadraticCurveTo(-8,-169,-3,-166);c.moveTo(3,-166);c.quadraticCurveTo(8,-169,13,-166);c.stroke();
+c.fillStyle="#1c1008";
+if(blink){c.beginPath();c.moveTo(-12,-157);c.lineTo(-4,-157);c.moveTo(4,-157);c.lineTo(12,-157);c.stroke()}
+else{c.beginPath();c.ellipse(-8,-157,3,4,0,0,7);c.ellipse(8,-157,3,4,0,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(-7,-158,1,0,7);c.arc(9,-158,1,0,7);c.fill()}
+c.strokeStyle="rgba(90,45,20,.7)";c.lineWidth=1.8;c.beginPath();c.moveTo(1,-155);c.quadraticCurveTo(4,-148,0,-146);c.stroke();
+c.fillStyle="rgba(230,120,110,.35)";c.beginPath();c.ellipse(-14,-146,5,3,0,0,7);c.ellipse(14,-146,5,3,0,0,7);c.fill();
+var talk=o.talking?Math.abs(Math.sin(walk*2.2))*5:0;
+if(o.expr==="surprise"){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-139,5,7,0,0,7);c.fill()}
+else if(talk>1){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-140,7,3+talk,0,0,7);c.fill();c.fillStyle="#fff";c.fillRect(-6,-143,12,3)}
+else{c.strokeStyle="#7c2d1e";c.lineWidth=2.6;c.beginPath();c.arc(0,-143,8,.25,Math.PI-.25);c.stroke()}
+if(o.female){c.fillStyle="#d4af37";c.beginPath();c.arc(-21,-148,2.6,0,7);c.arc(21,-148,2.6,0,7);c.fill()}
+c.restore()}
+function drawCloseup(c,x,y,s,o){o=o||{};c.save();c.translate(x,y);c.scale(s*(o.dir||1),s);
+var skin=o.skin||"#c68642",cloth=o.cloth||"#14532d",hair=o.hair||"#1a120b";
+c.fillStyle=cloth;c.beginPath();c.moveTo(-95,150);c.quadraticCurveTo(-88,42,-38,22);c.lineTo(38,22);c.quadraticCurveTo(88,42,95,150);c.closePath();c.fill();
+if(o.waistcoat){c.fillStyle=o.waistcoat;c.beginPath();c.moveTo(-70,150);c.quadraticCurveTo(-62,48,-18,26);c.lineTo(-6,150);c.closePath();c.fill();c.beginPath();c.moveTo(70,150);c.quadraticCurveTo(62,48,18,26);c.lineTo(6,150);c.closePath();c.fill()}
+if(o.dupatta){c.fillStyle=o.dupatta;c.beginPath();c.moveTo(-80,150);c.quadraticCurveTo(30,70,82,118);c.lineTo(70,150);c.quadraticCurveTo(0,104,-62,150);c.closePath();c.fill()}
+c.fillStyle=skin;c.fillRect(-17,-6,34,42);
+c.beginPath();c.ellipse(0,-62,52,64,0,0,7);c.fill();
+c.beginPath();c.arc(-52,-58,10,0,7);c.arc(52,-58,10,0,7);c.fill();
+if(o.female){
+ if(o.hijab){c.fillStyle=o.hijab;c.beginPath();c.ellipse(0,-72,66,76,0,Math.PI*.95,Math.PI*2.05);c.quadraticCurveTo(66,10,42,24);c.lineTo(-42,24);c.quadraticCurveTo(-66,10,-65,-52);c.closePath();c.fill();c.fillStyle=skin;c.beginPath();c.ellipse(0,-58,44,56,0,0,7);c.fill()}
+ else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-92,56,42,0,Math.PI,0);c.quadraticCurveTo(58,-8,42,26);c.lineTo(30,-58);c.lineTo(-30,-58);c.lineTo(-42,26);c.quadraticCurveTo(-58,-8,-56,-80);c.closePath();c.fill();c.fillStyle=o.dupatta||"#0f766e";c.beginPath();c.ellipse(0,-108,58,30,0,Math.PI,0);c.quadraticCurveTo(62,-38,48,6);c.lineTo(36,2);c.quadraticCurveTo(44,-72,0,-94);c.quadraticCurveTo(-44,-72,-36,2);c.lineTo(-48,6);c.quadraticCurveTo(-62,-38,-58,-100);c.fill()}
+}else{c.fillStyle=hair;c.beginPath();c.ellipse(0,-104,54,34,0,Math.PI,0);c.quadraticCurveTo(48,-82,34,-88);c.quadraticCurveTo(0,-104,-34,-88);c.quadraticCurveTo(-48,-82,-54,-96);c.fill();
+ if(o.cap){c.fillStyle="#f8f5ec";c.beginPath();c.ellipse(0,-116,50,24,0,Math.PI,0);c.fill();c.fillRect(-50,-118,100,10)}
+ if(o.beard){c.fillStyle=o.beard;c.beginPath();c.ellipse(0,-18,40,32,0,0,Math.PI);c.quadraticCurveTo(0,12,-40,-18);c.fill()}}
+c.strokeStyle="#241611";c.lineWidth=5;c.lineCap="round";
+c.beginPath();c.moveTo(-32,-82);c.quadraticCurveTo(-20,-88,-8,-82);c.moveTo(8,-82);c.quadraticCurveTo(20,-88,32,-82);c.stroke();
+c.fillStyle="#1c1008";c.beginPath();c.ellipse(-20,-64,6,8,0,0,7);c.ellipse(20,-64,6,8,0,0,7);c.fill();
+c.fillStyle="#fff";c.beginPath();c.arc(-18,-67,2,0,7);c.arc(22,-67,2,0,7);c.fill();
+c.strokeStyle="rgba(90,45,20,.7)";c.lineWidth=4;c.beginPath();c.moveTo(2,-60);c.quadraticCurveTo(8,-42,0,-38);c.stroke();
+c.fillStyle="rgba(230,120,110,.35)";c.beginPath();c.ellipse(-34,-38,11,6,0,0,7);c.ellipse(34,-38,11,6,0,0,7);c.fill();
+var talk=o.talking?Math.abs(Math.sin((o.walk||0)*2.2))*10:0;
+if(talk>2){c.fillStyle="#6b2418";c.beginPath();c.ellipse(0,-24,15,7+talk,0,0,7);c.fill();c.fillStyle="#fff";c.fillRect(-13,-31,26,6)}
+else{c.strokeStyle="#7c2d1e";c.lineWidth=5;c.beginPath();c.arc(0,-32,18,.25,Math.PI-.25);c.stroke()}
+c.restore()}
+
+function person(x,y,s,color,walk,opts){opts=opts||{};
+ if(!opts.cloth){ if(color==="#1d7874"||color==="#7b2d8b")opts={female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c"}; else if(color==="#f5c518")opts={cloth:"#7c4a12",waistcoat:"#2f1d0e",skin:"#b97a45"}; else opts={cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45"} }
+ opts.walk=walk;if(opts.moving===undefined)opts.moving=true;drawChar(ctx,x,y,s,opts)}
+function draw(f,t){
+ var W=960,H=540,scene=Math.floor(t/6)%4,lt=t%6;
+ var cam=Math.sin(t*.25)*18;
+ if(f.theme==="train"){
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1e4b");g.addColorStop(1,"#2b1055");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#f8f3d4";ctx.beginPath();ctx.arc(800+cam*.3,90,42,0,7);ctx.fill();
+  ctx.fillStyle="#fff";for(var i=0;i<60;i++){ctx.fillRect((i*167+cam)%W,(i*53)%220,2,2)}
+  ctx.fillStyle="#141a33";ctx.beginPath();ctx.moveTo(0,380);for(var x=0;x<=W;x+=60)ctx.lineTo(x,350+Math.sin(x*.01+cam*.02)*22);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+  var tx=((t*55)%(W+520))-360;
+  ctx.fillStyle="#1f2a5a";ctx.fillRect(tx,330,430,74);
+  ctx.fillStyle="#ffd166";for(var w=0;w<6;w++)ctx.fillRect(tx+22+w*68,348,44,34);
+  ctx.fillStyle="#0d1330";ctx.fillRect(tx+430,306,86,98);
+  ctx.fillStyle="#e50914";ctx.fillRect(tx,396,516,10);
+  ctx.fillStyle="#000";[60,150,260,360,470].forEach(function(o){ctx.beginPath();ctx.arc(tx+o,420,19,0,7);ctx.fill()});
+  ctx.strokeStyle="#8d99c9";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,442);ctx.lineTo(W,442);ctx.stroke();
+  for(var s=0;s<26;s++){ctx.fillStyle="#39406b";ctx.fillRect(((s*46-(t*55)%46)+W)%W,446,24,6)}
+  if(scene%2===1){person(400,512,1.25,"#e50914",t*4,{cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45",moving:false,dir:1,gesture:"talk",talking:scene===1});
+   person(565,512,1.2,"#1d7874",t*4+2,{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",moving:false,dir:-1,gesture:"hold",talking:scene===3});}
+  else{person(240+Math.sin(t*.8)*40,512,1.15,"#e50914",t*7,{cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45",dir:1});
+   person(700+Math.cos(t*.7)*40,512,1.1,"#1d7874",t*7+2,{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",dir:-1});}
+ }else if(f.theme==="rain"){
+  var g2=ctx.createLinearGradient(0,0,0,H);g2.addColorStop(0,"#12355b");g2.addColorStop(1,"#0b2239");ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  for(var b=0;b<7;b++){ctx.fillStyle=b%2?"#1b2f4a":"#16263d";var bw=120,bx=b*145-((cam+20)%40);ctx.fillRect(bx,120+(b%3)*36,bw,300);
+   ctx.fillStyle="#ffd166";for(var wy=0;wy<4;wy++)for(var wx=0;wx<3;wx++)if((b+wy+wx)%2)ctx.fillRect(bx+16+wx*36,150+(b%3)*36+wy*58,18,24);}
+  ctx.fillStyle="#0a1626";ctx.fillRect(0,420,W,120);
+  ctx.fillStyle="#ffd16655";for(var r=0;r<12;r++)ctx.fillRect(r*86+((t*20)%30),438+(r%3)*26,46,5);
+  ctx.strokeStyle="#bcd8ff";ctx.lineWidth=2;ctx.beginPath();
+  for(var d=0;d<130;d++){var dx=(d*73+t*260)%W,dy=(d*97+t*520)%H;ctx.moveTo(dx,dy);ctx.lineTo(dx-7,dy+22)}ctx.stroke();
+  var px=180+((t*42)%560);
+  ctx.fillStyle="#e50914";ctx.beginPath();ctx.arc(px+42,318,72,Math.PI,0);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(px+42,318);ctx.lineTo(px+42,398);ctx.stroke();
+  if(scene%2===1){person(400,512,1.25,"#f5c518",t*4,{cloth:"#7c4a12",waistcoat:"#2f1d0e",skin:"#b97a45",moving:false,dir:1,gesture:"talk",talking:scene===1});
+   person(565,512,1.2,"#7b2d8b",t*4+2,{female:true,cloth:"#5b2a86",hijab:"#0f766e",skin:"#d99a5c",moving:false,dir:-1,gesture:"wave",talking:scene===3});}
+  else{person(px,500,1.12,"#f5c518",t*8,{cloth:"#7c4a12",waistcoat:"#2f1d0e",skin:"#b97a45",dir:1});
+   person(px+96,500,1.08,"#7b2d8b",t*8+1.5,{female:true,cloth:"#5b2a86",hijab:"#0f766e",skin:"#d99a5c",dir:1});}
+  ctx.fillStyle="#5b3a1e";ctx.fillRect(770,330,150,96);ctx.fillStyle="#ffd166";ctx.font="bold 24px Arial";ctx.fillText("CHAI",806,372);
+ }else{
+  var g3=ctx.createLinearGradient(0,0,0,H);g3.addColorStop(0,"#f4a261");g3.addColorStop(.55,"#e9c46a");g3.addColorStop(1,"#ddb892");ctx.fillStyle=g3;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff3b0";ctx.beginPath();ctx.arc(150+cam*.4,96,46,0,7);ctx.fill();
+  for(var layer=0;layer<3;layer++){ctx.fillStyle=["#d9a05b","#c98a3d","#b5722a"][layer];ctx.beginPath();ctx.moveTo(0,H);
+   for(var x2=0;x2<=W;x2+=40)ctx.lineTo(x2,330+layer*62+Math.sin(x2*.008+t*.35+layer*2)*26);
+   ctx.lineTo(W,H);ctx.fill();}
+  if(scene>=2){ctx.fillStyle="#2a9d8f";ctx.beginPath();ctx.ellipse(800,442,96,22,0,0,7);ctx.fill();
+   ctx.strokeStyle="#386641";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(800,442);ctx.quadraticCurveTo(790,360,806,316);ctx.stroke();
+   ctx.strokeStyle="#2a9d8f";ctx.lineWidth=6;for(var lf=0;lf<6;lf++){ctx.beginPath();ctx.moveTo(806,316);ctx.quadraticCurveTo(806+Math.cos(lf)*70,280,806+Math.cos(lf)*105,318+Math.sin(lf)*22);ctx.stroke();}}
+  for(var c=0;c<3;c++){var cx=((t*38+c*230)%(W+300))-180,cy=438+Math.sin(t*5+c)*4;
+   ctx.fillStyle="#8a5a2b";ctx.beginPath();ctx.ellipse(cx,cy-42,54,26,0,0,7);ctx.fill();
+   ctx.beginPath();ctx.arc(cx-8,cy-72,20,0,7);ctx.arc(cx+26,cy-70,17,0,7);ctx.fill();
+   ctx.strokeStyle="#8a5a2b";ctx.lineWidth=9;ctx.lineCap="round";
+   var sw2=Math.sin(t*6+c)*14;
+   ctx.beginPath();ctx.moveTo(cx-38,cy-24);ctx.lineTo(cx-44+sw2,cy+34);ctx.moveTo(cx+38,cy-24);ctx.lineTo(cx+44-sw2,cy+34);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(cx+48,cy-56);ctx.quadraticCurveTo(cx+82,cy-86,cx+96,cy-72);ctx.stroke();
+   ctx.fillStyle="#8a5a2b";ctx.beginPath();ctx.arc(cx+100,cy-72,12,0,7);ctx.fill();
+   person(cx-4,cy-64,.58,c%2?"#1d7874":"#e50914",t*3+c,c%2?{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",moving:false,dir:1,gesture:"point"}:{cloth:"#e8e0cc",waistcoat:"#6b4226",skin:"#a96f3e",cap:true,beard:"#4a3421",moving:false,dir:1,gesture:"point"});}
+ }
+ if(scene===3){ctx.fillStyle="rgba(0,0,0,.28)";ctx.fillRect(0,0,W,H);
+  var talkM=f.theme!=="desert";
+  drawCloseup(ctx,255,430,1.35,{cloth:"#14532d",waistcoat:"#3b2416",skin:"#b97a45",dir:1,walk:t*4,talking:talkM,cap:f.theme==="desert",beard:f.theme==="desert"?"#4a3421":null});
+  drawCloseup(ctx,705,430,1.35,{female:true,cloth:"#7c2d4e",dupatta:"#0f766e",skin:"#d99a5c",dir:-1,walk:t*4+2,talking:!talkM});}
+ if(lt<.35){ctx.fillStyle="rgba(0,0,0,"+(1-lt/.35)+")";ctx.fillRect(0,0,W,H)}
+}
+function lineFor(f,t,lang){
+ var idx=Math.min(f.lines.length-1,Math.floor(t/(f.dur/f.lines.length)));
+ var row=f.lines[idx];var pos=row.indexOf(lang);return pos>=0?row[pos+1]:row[1];
+}
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function tick(now){
+ if(!cur)return;
+ if(playing){elapsed=(now-t0)/1000;if(elapsed>=cur.dur){elapsed=cur.dur;playing=false;document.getElementById("filmPlayBtn").textContent="▶ Play"}}
+ draw(cur,elapsed);
+ document.getElementById("filmSub").textContent=lineFor(cur,elapsed,document.getElementById("filmSubLang").value);
+ document.getElementById("filmTitle").textContent=elapsed<3?cur.title:"";
+ document.getElementById("filmBar").style.width=(elapsed/cur.dur*100)+"%";
+ document.getElementById("filmTime").textContent=fmt(elapsed)+" / "+fmt(cur.dur);
+ raf=requestAnimationFrame(tick);
+}
+function startFilm(i){
+ cur=FILMS[i];elapsed=0;playing=true;t0=performance.now();
+ document.getElementById("filmPlayer").style.display="block";
+ document.getElementById("filmPlayBtn").textContent="⏸ Pause";
+ document.getElementById("filmPlayer").scrollIntoView({behavior:"smooth"});
+ if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+document.getElementById("filmPlayBtn").addEventListener("click",function(){
+ if(!cur)return;
+ if(playing){playing=false;this.textContent="▶ Play"}
+ else{if(elapsed>=cur.dur)elapsed=0;t0=performance.now()-elapsed*1000;playing=true;this.textContent="⏸ Pause"}
+});
+document.getElementById("filmRestart").addEventListener("click",function(){
+ if(!cur)return;elapsed=0;t0=performance.now();playing=true;document.getElementById("filmPlayBtn").textContent="⏸ Pause";
+});
+})();
+</script>
+</body></html>
